@@ -49,6 +49,13 @@ test("hello takes the same time on its own and when scaled to fit a longer phras
   assert.ok(Math.abs(hello.at(-1)!.end - withLongWord.at(-1)!.end) < 1e-8);
 });
 
+test("a lowercase letter skips its lead-in after a capital and keeps it after a space", () => {
+  const { steps } = buildWritingTimeline("Ab b", width, height, height, 216);
+  const [afterCapital, afterSpace, retreat] = steps.filter(step => step.travel).slice(-3);
+  assert.ok(afterCapital.curve.p3.y < afterSpace.curve.p3.y);
+  assert.equal(afterSpace.curve.p0.y, retreat.curve.p0.y);
+});
+
 test("separate letters and deferred dots still lift the pencil", () => {
   const repeated = buildWritingTimeline("a", width, height, height, 216).steps;
   assert.equal(repeated.filter(step => step.travel).length, 7);

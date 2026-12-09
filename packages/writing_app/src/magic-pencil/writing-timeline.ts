@@ -20,6 +20,7 @@ function textRows(value: string, repeated: boolean) {
     targetGuides: TARGET_GUIDES,
     joinSpacing: JOIN_SPACING,
     keepInitialLeadIn: !repeated,
+    keepInitialLeadInAfterCapital: false,
     keepFinalLeadOut: true,
   });
   const words = value.split(" ");

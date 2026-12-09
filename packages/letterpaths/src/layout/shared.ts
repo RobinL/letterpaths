@@ -36,6 +36,8 @@ export type JoinCursiveOptions = {
   wordSpacing?: number;
   letterSpacing?: number;
   keepInitialLeadIn?: boolean;
+  /** Set to false to skip the initial lead-in immediately after a capital in cursive. */
+  keepInitialLeadInAfterCapital?: boolean;
   keepFinalLeadOut?: boolean;
 };
 
