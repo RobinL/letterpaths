@@ -171,9 +171,11 @@ export function joinCursiveWord(
           : rightEdge + cursiveLetterSpacing;
     }
 
-    const startsNewLowercaseWord = prevExitCurve === null;
+    const hasLeadIn =
+      keepInitialLeadIn && prevExitCurve === null &&
+      (prevStandaloneChar === null || options.keepInitialLeadInAfterCapital !== false);
     const entryVariant =
-      keepInitialLeadIn && startsNewLowercaseWord
+      hasLeadIn
         ? defaultCursiveEntryVariant
         : getEntryVariantForExitVariant(prevExitVariant);
     const letter = findCursiveLetter(letterMap, char, entryVariant);
@@ -209,8 +211,8 @@ export function joinCursiveWord(
         ...stroke,
         curves: filterCurvesBySegment(
           stroke.curves,
-          keepInitialLeadIn && startsNewLowercaseWord,
-          prevExitCurve !== null || (keepInitialLeadIn && startsNewLowercaseWord),
+          hasLeadIn,
+          prevExitCurve !== null || hasLeadIn,
           !isLastInWord || keepFinalLeadOut,
           keepFinalLeadOut && isLastInWord
         )
@@ -228,7 +230,6 @@ export function joinCursiveWord(
       const visibleMinFromLeftSidebearing = visibleBounds.minX - normalizedGuides.left;
       const pair = `${prevStandaloneChar}${char}`;
       const kerning = getCapitalKerningPair(capitalKerning, pair);
-      const hasLeadIn = keepInitialLeadIn && startsNewLowercaseWord;
       const baseGap = hasLeadIn ? kerning.withLeadIn : kerning.withoutLeadIn;
       cursorX =
         prevStandaloneVisibleRight + baseGap - visibleMinFromLeftSidebearing;
