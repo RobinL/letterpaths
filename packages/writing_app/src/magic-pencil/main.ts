@@ -28,7 +28,7 @@ let vhsTv: ReturnType<typeof createVhsTv> | undefined;
 
 const paper = document.createElement("canvas");
 const ctx = paper.getContext("2d")!;
-const texture = new THREE.CanvasTexture(paper);
+let texture = new THREE.CanvasTexture(paper);
 texture.colorSpace = THREE.SRGBColorSpace;
 const surface = new THREE.Mesh(
   new THREE.PlaneGeometry(1, 1),
@@ -123,8 +123,16 @@ function resize() {
   camera.top = height / 2;
   camera.bottom = -height / 2;
   camera.updateProjectionMatrix();
-  paper.width = width;
-  paper.height = height;
+  if (paper.width !== width || paper.height !== height) {
+    paper.width = width;
+    paper.height = height;
+    // WebGL texture storage keeps the dimensions of the first upload.
+    const oldTexture = texture;
+    texture = new THREE.CanvasTexture(paper);
+    texture.colorSpace = oldTexture.colorSpace;
+    surface.material.map = texture;
+    oldTexture.dispose();
+  }
   surface.scale.set(width, height, 1);
 
   clearWriting();
